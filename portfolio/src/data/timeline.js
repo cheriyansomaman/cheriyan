@@ -1,0 +1,51 @@
+export const timelineEvents = [
+  {
+    year: '2019',
+    title: 'The Beginning',
+    description: 'Wrote first lines of code. Fell in love with building things. Started with Python scripting, discovered the web.',
+    tags: ['Python', 'HTML', 'CSS'],
+    type: 'origin',
+  },
+  {
+    year: '2020',
+    title: 'Web Development Dive',
+    description: 'Mastered JavaScript fundamentals. Built first full-stack projects. Discovered React and the component mental model.',
+    tags: ['JavaScript', 'React', 'Node.js', 'MongoDB'],
+    type: 'learning',
+  },
+  {
+    year: '2021',
+    title: 'First Professional Role',
+    description: 'Joined a fast-growing startup as front-end engineer. Shipped features used by 100K+ users. Learned what production-grade engineering means.',
+    tags: ['React', 'TypeScript', 'GraphQL', 'AWS'],
+    type: 'milestone',
+  },
+  {
+    year: '2022',
+    title: 'Systems Thinking',
+    description: 'Expanded into back-end and infrastructure. Built distributed systems, designed databases, mastered DevOps practices.',
+    tags: ['Go', 'PostgreSQL', 'Kubernetes', 'Kafka'],
+    type: 'growth',
+  },
+  {
+    year: '2023',
+    title: 'Senior Engineering',
+    description: 'Led architecture decisions for platform serving 50K DAU. Mentored junior engineers. Open-sourced tooling adopted by 200+ developers.',
+    tags: ['Architecture', 'Mentoring', 'Open Source'],
+    type: 'milestone',
+  },
+  {
+    year: '2024',
+    title: 'AI & Emerging Tech',
+    description: 'Integrated LLM capabilities into production systems. Explored edge computing, WebAssembly, and next-generation web APIs.',
+    tags: ['LLMs', 'WebAssembly', 'Edge Computing', 'Rust'],
+    type: 'exploration',
+  },
+  {
+    year: '2025',
+    title: 'Building What Matters',
+    description: 'Focused on meaningful products. Crafting software that respects users, performs at scale, and stands the test of time.',
+    tags: ['Product', 'Scale', 'Craft'],
+    type: 'present',
+  },
+]

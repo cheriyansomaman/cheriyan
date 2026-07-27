@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cheriyan Maman — Senior Full Stack Developer</title>
+<meta name="description" content="Portfolio of Cheriyan Maman, Senior Full Stack Developer with 10+ years of experience across FinTech, healthcare and aerospace." />
+<style>
+  :root {
+    --bg-1: #0f0c29;
+    --bg-2: #302b63;
+    --bg-3: #24243e;
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-strong: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --text: #f1f5f9;
+    --text-dim: rgba(241, 245, 249, 0.72);
+    --text-faint: rgba(241, 245, 249, 0.55);
+    --accent-1: #7dd3fc;
+    --accent-2: #c4b5fd;
+    --accent-3: #f0abfc;
+    --radius: 22px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ---- Animated background orbs ---- */
+  .orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 480px; height: 480px; background: #6d28d9; top: -120px; left: -100px; }
+  .orb-2 { width: 420px; height: 420px; background: #0ea5e9; top: 30%; right: -140px; animation-delay: -8s; }
+  .orb-3 { width: 380px; height: 380px; background: #db2777; bottom: -100px; left: 25%; animation-delay: -16s; }
+  .orb-4 { width: 300px; height: 300px; background: #059669; top: 60%; left: -80px; animation-delay: -4s; opacity: 0.35; }
+
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(60px, -40px) scale(1.12); }
+    100% { transform: translate(-40px, 50px) scale(0.95); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb, .reveal { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ---- Layout ---- */
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- Nav ---- */
+  nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(15, 12, 41, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.25s, color 0.25s;
+  }
+  nav a:hover, nav a.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* ---- Glass card base ---- */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  /* ---- Hero ---- */
+  header {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 110px 24px 60px;
+  }
+  .hero {
+    text-align: center;
+    padding: 56px 44px;
+    max-width: 780px;
+    width: 100%;
+  }
+  .avatar {
+    width: 108px;
+    height: 108px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.45);
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #fff 20%, var(--accent-2) 60%, var(--accent-1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+  }
+  .hero .role {
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    font-weight: 600;
+    color: var(--accent-1);
+    margin-bottom: 18px;
+  }
+  .hero .tagline {
+    color: var(--text-dim);
+    max-width: 560px;
+    margin: 0 auto 28px;
+    font-size: 0.98rem;
+  }
+  .contact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+  }
+  .chip:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+  .chip svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ---- Sections ---- */
+  section { padding: 56px 0; }
+  .section-title {
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #fff, var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .section-sub {
+    color: var(--text-faint);
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+  }
+
+  /* ---- Profile ---- */
+  .profile-card { padding: 36px 40px; font-size: 1.02rem; color: var(--text-dim); }
+  .profile-card strong { color: var(--text); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .stat {
+    padding: 22px 16px;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .stat:hover { transform: translateY(-5px); }
+  .stat .num {
+    font-size: 1.9rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat .label { font-size: 0.82rem; color: var(--text-faint); margin-top: 4px; }
+
+  /* ---- Skills ---- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+  .skill-card { padding: 26px 26px 28px; transition: transform 0.3s, box-shadow 0.3s; }
+  .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .skill-card h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .skill-card h3 .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+    box-shadow: 0 0 12px var(--accent-1);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    transition: background 0.2s, color 0.2s;
+  }
+  .tag:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+  /* ---- Experience timeline ---- */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-1), var(--accent-3), transparent);
+    opacity: 0.5;
+  }
+  .job { position: relative; margin-bottom: 44px; }
+  .job:last-child { margin-bottom: 0; }
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 10px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    border: 3px solid rgba(15, 12, 41, 0.8);
+    box-shadow: 0 0 14px var(--accent-1);
+  }
+  .job-head { padding: 26px 30px; margin-bottom: 18px; }
+  .job-head h3 { font-size: 1.25rem; font-weight: 800; }
+  .job-head .company {
+    color: var(--accent-1);
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-top: 2px;
+  }
+  .job-head .period {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .project { padding: 22px 24px; transition: transform 0.3s, background 0.3s; }
+  .project:hover { transform: translateY(-4px); background: var(--glass-strong); }
+  .project h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #fff;
+  }
+  .project .loc {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .project ul { list-style: none; }
+  .project li {
+    font-size: 0.86rem;
+    color: var(--text-dim);
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 7px;
+  }
+  .project li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent-1);
+  }
+
+  /* ---- Education & hobbies ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .edu-card, .hobby-card { padding: 30px 32px; }
+  .edu-card h3, .hobby-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+  .edu-card .degree { color: var(--accent-1); font-weight: 700; font-size: 0.95rem; }
+  .edu-card p, .hobby-card p { color: var(--text-dim); font-size: 0.92rem; margin-top: 8px; }
+  .hobby-card .tags { margin-top: 14px; }
+
+  /* ---- Contact / footer ---- */
+  .contact-card { padding: 48px 40px; text-align: center; }
+  .contact-card h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, var(--accent-1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .contact-card p { color: var(--text-dim); margin-bottom: 26px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.5);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 44px rgba(14, 165, 233, 0.55);
+  }
+  footer {
+    text-align: center;
+    padding: 34px 24px 40px;
+    color: var(--text-faint);
+    font-size: 0.83rem;
+  }
+
+  /* ---- Scroll reveal ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 42px 24px; }
+    .job-head, .profile-card { padding: 24px 22px; }
+    .timeline { padding-left: 24px; }
+    .job::before { left: -22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<nav aria-label="Main navigation">
+  <a href="#home" class="active">Home</a>
+  <a href="#profile">Profile</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header id="home">
+  <div class="hero glass reveal visible">
+    <div class="avatar">CM</div>
+    <h1>Cheriyan Maman</h1>
+    <div class="role">Senior Full Stack Developer</div>
+    <p class="tagline">
+      10+ years building software across FinTech, healthcare and aerospace —
+      Java &amp; Spring Boot on the back end, Angular &amp; TypeScript on the front,
+      shipped with Docker, Kubernetes and a strong testing culture.
+    </p>
+    <div class="contact-chips">
+      <a class="chip" href="mailto:cheriyansomaman@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        cheriyansomaman@gmail.com
+      </a>
+      <a class="chip" href="tel:+447878187343">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        07878 187343
+      </a>
+      <a class="chip" href="https://www.linkedin.com/in/cheriyankm" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        linkedin.com/in/cheriyankm
+      </a>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Haywards Heath, UK
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="profile">
+    <h2 class="section-title reveal">Profile</h2>
+    <p class="section-sub reveal">Who I am and what I bring</p>
+    <div class="glass profile-card reveal">
+      <p>
+        Full stack developer with <strong>10+ years of diverse experience</strong> in software development
+        across <strong>FinTech, healthcare and aerospace</strong> domains. Strong <strong>Java / Spring Boot</strong>
+        backend expertise complemented by front-end development with <strong>Angular, HTML, JavaScript and
+        TypeScript</strong>. Currently leading credit card benefit and enrolment delivery at Infosys —
+        managing a team, production incidents and daily agile activities. A fast, continuous learner who
+        drives features from design through deployment.
+      </p>
+      <div class="stats">
+        <div class="glass stat"><div class="num">10+</div><div class="label">Years of Experience</div></div>
+        <div class="glass stat"><div class="num">1.6M+</div><div class="label">Customers Onboarded</div></div>
+        <div class="glass stat"><div class="num">98%</div><div class="label">Code Coverage Achieved</div></div>
+        <div class="glass stat"><div class="num">9</div><div class="label">Open-Banking Microservices</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title reveal">Key Skills</h2>
+    <p class="section-sub reveal">Technologies and practices I work with daily</p>
+    <div class="skills-grid">
+      <div class="glass skill-card reveal">
+        <h3><span class="dot"></span>Backend</h3>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring MVC</span>
+          <span class="tag">Vert.x</span><span class="tag">JPA</span><span class="tag">Hibernate</span>
+          <span class="tag">REST APIs (JSON · XML · YAML)</span><span class="tag">Kafka</span>
+          <span class="tag">Schema Registry</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal">
+        <h3><span class="dot"></span>Frontend</h3>
+        <div class="tags">
+          <span class="tag">Angular</span><span class="tag">HTML</span><span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span><span class="tag">Highcharts</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal">
+        <h3><span class="dot"></span>Databases</h3>
+        <div class="tags">
+          <span class="tag">PostgreSQL</span><span class="tag">Aurora</span><span class="tag">Couchbase</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal">
+        <h3><span class="dot"></span>DevOps &amp; Tooling</h3>
+        <div class="tags">
+          <span class="tag">Docker</span><span class="tag">Kubernetes (k8s · k9s)</span><span class="tag">Helm</span>
+          <span class="tag">Git / Bitbucket</span><span class="tag">Jenkins / TeamCity</span>
+          <span class="tag">AWS CloudWatch</span><span class="tag">Gradle</span><span class="tag">Maven</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal">
+        <h3><span class="dot"></span>Quality &amp; Testing</h3>
+        <div class="tags">
+          <span class="tag">TDD</span><span class="tag">Spock / Groovy</span><span class="tag">BDD</span>
+          <span class="tag">Wiremock</span><span class="tag">SonarQube</span><span class="tag">Fortify</span>
+          <span class="tag">Snyk</span><span class="tag">Swagger</span>
+        </div>
+      </div>
+      <div class="glass skill-card reveal">
+        <h3><span class="dot"></span>Ways of Working</h3>
+        <div class="tags">
+          <span class="tag">Agile</span><span class="tag">DevSecOps</span><span class="tag">Jira</span>
+          <span class="tag">Rally</span><span class="tag">PlantUML Documentation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="section-title reveal">Experience</h2>
+    <p class="section-sub reveal">A decade of delivery across FinTech, healthcare and aerospace</p>
+
+    <div class="timeline">
+
+      <div class="job reveal">
+        <div class="glass job-head">
+          <h3>Senior Software Developer</h3>
+          <div class="company">Infosys</div>
+          <span class="period">May 2019 – Present</span>
+        </div>
+        <div class="projects">
+          <div class="glass project reveal">
+            <h4>Credit Card Benefits &amp; Enrolments</h4>
+            <div class="loc">UK · Current</div>
+            <ul>
+              <li>Handle the credit card benefit and enrolments platform for a major FinTech client, delivering benefit configuration and customer enrolment journeys end to end.</li>
+              <li>Manage the development team and production incidents — triage, root-cause analysis, resolution and stakeholder communication.</li>
+              <li>Run daily agile activities: stand-ups, sprint planning, backlog refinement, retrospectives and release coordination.</li>
+            </ul>
+          </div>
+          <div class="glass project reveal">
+            <h4>Client Setup Application</h4>
+            <div class="loc">UK</div>
+            <ul>
+              <li>Researched and improved a Vert.x framework based micro-service.</li>
+              <li>Analysed over 400 edge scenarios and produced a realistic feature design; walked 10+ use cases through stakeholder approval.</li>
+              <li>Built delete, revert and bulk update APIs handling over 2,000 records with cookie-based authentication and user id retrieval.</li>
+              <li>Wrote over 400 BDD integration test cases and Spock unit tests achieving 98% code coverage.</li>
+              <li>Introduced a documentation culture using PlantUML, AsciiDoc and Confluence macros.</li>
+            </ul>
+          </div>
+          <div class="glass project reveal">
+            <h4>NEO Web Application</h4>
+            <div class="loc">UK</div>
+            <ul>
+              <li>Designed and established over 10 Spring Boot APIs for multiple modules.</li>
+              <li>Analysed a 20+ table database structure and derived optimum performance with indexing and views.</li>
+              <li>Reverse-engineered a legacy Groovy codebase (100+ classes) to determine business logic.</li>
+              <li>Completed API development of 4 modules under 3 months and supported failure-free deployment across 3 releases; rated 5 stars for communication and problem solving under pressure.</li>
+            </ul>
+          </div>
+          <div class="glass project reveal">
+            <h4>Open-Banking Software</h4>
+            <div class="loc">UK</div>
+            <ul>
+              <li>Led development of open-banking software for 3 major Australian banks; architected and developed 9 microservices implementing Consumer Data Standards (CDS), passing all regulatory audits.</li>
+              <li>Created Jenkins pipelines automating 5 manual release processes, saving a 3-point story every sprint.</li>
+            </ul>
+          </div>
+          <div class="glass project reveal">
+            <h4>Comms Management</h4>
+            <div class="loc">UK</div>
+            <ul>
+              <li>Enhanced communication management software using the Adobe SOAP API; set up 5,000+ OTP and 10,000+ notification requests while maintaining system efficiency and reliability.</li>
+            </ul>
+          </div>
+          <div class="glass project reveal">
+            <h4>Identity Verification Adapters</h4>
+            <div class="loc">India / UK</div>
+            <ul>
+              <li>Integrated third-party identity verification services (Mitek, Onfido, FrankieOne) into Spring Boot RESTful microservices.</li>
+              <li>Supported the UK launch that onboarded 1.6M+ Chase customers in 20 months.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div class="glass job-head">
+          <h3>Full Stack Developer (Software Engineer)</h3>
+          <div class="company">Tata Consultancy Services</div>
+          <span class="period">December 2015 – May 2019</span>
+        </div>
+        <div class="projects">
+          <div class="glass project reveal">
+            <h4>Digital Health Administration Dashboard</h4>
+            <div class="loc">India</div>
+            <ul>
+              <li>Healthcare administration software for GE Healthcare used by 50+ hospitals.</li>
+              <li>Developed bed management modules that reduced patient wait times by 40% through intelligent resource allocation.</li>
+              <li>Implemented user-friendly interfaces and dashboards with Angular 4 and integrated Highcharts data visualization.</li>
+            </ul>
+          </div>
+          <div class="glass project reveal">
+            <h4>Data Report Tool (POC)</h4>
+            <div class="loc">India</div>
+            <ul>
+              <li>Built a native web application letting users select databases, tables and columns to generate custom reports with visualization, secured via UAA Predix Cloud Service.</li>
+            </ul>
+          </div>
+          <div class="glass project reveal">
+            <h4>Aircraft Assets Management (POC)</h4>
+            <div class="loc">India</div>
+            <ul>
+              <li>Created a web application to manage aircraft engine parts — component catalogue, maintenance schedules and parts ordering — with Java, Spring Boot and object-oriented design.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title reveal">Education &amp; Interests</h2>
+    <p class="section-sub reveal">Foundations and life outside of code</p>
+    <div class="two-col">
+      <div class="glass edu-card reveal">
+        <h3>Cochin University of Science and Technology</h3>
+        <div class="degree">B.Tech in Computer Science and Engineering</div>
+        <p>Kerala, India · June 2011 – June 2015</p>
+      </div>
+      <div class="glass hobby-card reveal">
+        <h3>Hobbies &amp; Interests</h3>
+        <p>What keeps me energised away from the keyboard.</p>
+        <div class="tags">
+          <span class="tag">Walking</span><span class="tag">Games</span><span class="tag">Meeting Friends</span>
+          <span class="tag">Sports</span><span class="tag">News</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="glass contact-card reveal">
+      <h2>Let's Build Something Together</h2>
+      <p>Open to senior full stack opportunities — happy to talk about Java, Spring Boot, Angular and everything in between.</p>
+      <a class="btn-primary" href="mailto:cheriyansomaman@gmail.com">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Get in Touch
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Cheriyan Maman · Senior Full Stack Developer · Haywards Heath, UK
+</footer>
+
+<script>
+  // Scroll-reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // Highlight the nav link for the section in view
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = [...navLinks].map((a) => document.querySelector(a.getAttribute('href')));
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach((s) => s && navObserver.observe(s));
+</script>
+
+</body>
+</html>

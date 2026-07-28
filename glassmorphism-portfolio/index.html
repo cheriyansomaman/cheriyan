@@ -100,6 +100,46 @@
     background: rgba(255, 255, 255, 0.14);
   }
 
+  /* ---- Mode toggle (Professional / Personal) ---- */
+  .mode-toggle {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(15, 12, 41, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+  .mode-toggle button {
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+  }
+  .mode-toggle button:hover { color: #fff; }
+  .mode-toggle button.active {
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+    box-shadow: 0 4px 18px rgba(124, 58, 237, 0.55);
+  }
+
+  /* Mode visibility: body[data-mode] hides the other mode's content */
+  body[data-mode="professional"] [data-mode="personal"] { display: none !important; }
+  body[data-mode="personal"] [data-mode="professional"] { display: none !important; }
+
   /* ---- Glass card base ---- */
   .glass {
     background: var(--glass);
@@ -116,7 +156,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 110px 24px 60px;
+    padding: 150px 24px 60px;
   }
   .hero {
     text-align: center;
@@ -353,6 +393,78 @@
     color: var(--accent-1);
   }
 
+  /* ---- Personal project cards ---- */
+  .pgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .pcard {
+    padding: 26px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .pcard::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent, var(--accent-1)), transparent);
+    opacity: 0.9;
+  }
+  .pcard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .pcard .pcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .pcard .cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent, var(--accent-1));
+  }
+  .pcard .featured-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    box-shadow: 0 2px 12px rgba(219, 39, 119, 0.4);
+  }
+  .pcard h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+  .pcard > p { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 16px; flex-grow: 1; }
+  .pcard .tags { margin-bottom: 18px; }
+  .pcard .gh-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    transition: background 0.25s, transform 0.25s;
+  }
+  .pcard .gh-link:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
+  .pcard .gh-link svg { width: 15px; height: 15px; }
+
   /* ---- Education & hobbies ---- */
   .two-col {
     display: grid;
@@ -418,7 +530,7 @@
   }
 </style>
 </head>
-<body>
+<body data-mode="professional">
 
 <div class="orbs" aria-hidden="true">
   <div class="orb orb-1"></div>
@@ -429,12 +541,18 @@
 
 <nav aria-label="Main navigation">
   <a href="#home" class="active">Home</a>
-  <a href="#profile">Profile</a>
-  <a href="#skills">Skills</a>
-  <a href="#experience">Experience</a>
-  <a href="#education">Education</a>
+  <a href="#profile" data-mode="professional">Profile</a>
+  <a href="#skills" data-mode="professional">Skills</a>
+  <a href="#experience" data-mode="professional">Experience</a>
+  <a href="#education" data-mode="professional">Education</a>
+  <a href="#personal-projects" data-mode="personal">Projects</a>
   <a href="#contact">Contact</a>
 </nav>
+
+<div class="mode-toggle" role="tablist" aria-label="Portfolio mode">
+  <button type="button" id="btn-professional" class="active" role="tab" aria-selected="true">Professional Work</button>
+  <button type="button" id="btn-personal" role="tab" aria-selected="false">Personal Work</button>
+</div>
 
 <header id="home">
   <div class="hero glass reveal visible">
@@ -469,7 +587,7 @@
 
 <main class="container">
 
-  <section id="profile">
+  <section id="profile" data-mode="professional">
     <h2 class="section-title reveal">Profile</h2>
     <p class="section-sub reveal">Who I am and what I bring</p>
     <div class="glass profile-card reveal">
@@ -490,7 +608,7 @@
     </div>
   </section>
 
-  <section id="skills">
+  <section id="skills" data-mode="professional">
     <h2 class="section-title reveal">Key Skills</h2>
     <p class="section-sub reveal">Technologies and practices I work with daily</p>
     <div class="skills-grid">
@@ -542,7 +660,7 @@
     </div>
   </section>
 
-  <section id="experience">
+  <section id="experience" data-mode="professional">
     <h2 class="section-title reveal">Experience</h2>
     <p class="section-sub reveal">A decade of delivery across FinTech, healthcare and aerospace</p>
 
@@ -647,7 +765,7 @@
     </div>
   </section>
 
-  <section id="education">
+  <section id="education" data-mode="professional">
     <h2 class="section-title reveal">Education &amp; Interests</h2>
     <p class="section-sub reveal">Foundations and life outside of code</p>
     <div class="two-col">
@@ -664,6 +782,163 @@
           <span class="tag">Sports</span><span class="tag">News</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="personal-projects" data-mode="personal">
+    <h2 class="section-title reveal">Personal Projects</h2>
+    <p class="section-sub reveal">Side projects built for fun, learning and the people around me — all open source on GitHub</p>
+    <div class="pgrid">
+
+      <div class="glass pcard reveal" style="--accent:#3b82f6">
+        <div class="pcard-top"><span class="cat">Full-stack</span><span class="featured-badge">Featured</span></div>
+        <h3>PlayTogether</h3>
+        <p>Comprehensive platform for organizing sports competitions — create events, form teams, manage participants, record results, and broadcast updates live. Features WebSocket-powered real-time sync, per-event role control, and a public share-link system for read-only event views.</p>
+        <div class="tags">
+          <span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">Go</span><span class="tag">Gin</span>
+          <span class="tag">Couchbase</span><span class="tag">WebSockets</span><span class="tag">Docker</span>
+          <span class="tag">Nginx</span><span class="tag">Tailwind CSS</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/PlayTogether" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#f59e0b">
+        <div class="pcard-top"><span class="cat">Full-stack</span><span class="featured-badge">Featured</span></div>
+        <h3>28 Lelam</h3>
+        <p>Monorepo full-stack auction platform where users join live rooms and bid in real time. Session-based auth with Passport.js and bcrypt, Socket.io for instant bid propagation, and a React 19 frontend with Framer Motion animations. Express 5 backend with TypeScript throughout.</p>
+        <div class="tags">
+          <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite</span>
+          <span class="tag">Socket.io</span><span class="tag">Express 5</span><span class="tag">Passport.js</span>
+          <span class="tag">Framer Motion</span><span class="tag">Tailwind CSS</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/28-lelam" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#10b981">
+        <div class="pcard-top"><span class="cat">Full-stack</span><span class="featured-badge">Featured</span></div>
+        <h3>ILoveCricket</h3>
+        <p>Cross-platform mobile app for scoring cricket matches and managing tournaments — no internet required. Zustand handles all state with AsyncStorage persistence so data survives app restarts. Built with React Native and Expo for iOS and Android from a single codebase.</p>
+        <div class="tags">
+          <span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span>
+          <span class="tag">Zustand</span><span class="tag">AsyncStorage</span><span class="tag">Expo Router</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/ILoveCricket" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#f97316">
+        <div class="pcard-top"><span class="cat">Full-stack</span></div>
+        <h3>28 Lelam Android</h3>
+        <p>Native Android client for the 28 Lelam auction platform.</p>
+        <div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Socket.io</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/28lelam-android" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#06b6d4">
+        <div class="pcard-top"><span class="cat">Full-stack</span></div>
+        <h3>ILoveBadminton</h3>
+        <p>Badminton session tracker with Go backend and TypeScript frontend.</p>
+        <div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">Go</span><span class="tag">React Native</span><span class="tag">Expo</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/ILoveBadminton" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#0ea5e9">
+        <div class="pcard-top"><span class="cat">Back-end</span></div>
+        <h3>ILoveBadminton Server</h3>
+        <p>Go backend powering the ILoveBadminton mobile application.</p>
+        <div class="tags">
+          <span class="tag">Go</span><span class="tag">REST API</span><span class="tag">PostgreSQL</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/ILoveBadminton-Server" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#8b5cf6">
+        <div class="pcard-top"><span class="cat">Full-stack</span></div>
+        <h3>HelpMeStudy</h3>
+        <p>Academic resource platform for Indian university students with book marketplace.</p>
+        <div class="tags">
+          <span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span>
+          <span class="tag">Expo Router</span><span class="tag">Context API</span><span class="tag">AsyncStorage</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/help-me-study" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#14b8a6">
+        <div class="pcard-top"><span class="cat">Utilities</span></div>
+        <h3>InvoFly</h3>
+        <p>Mobile invoice management app built with Expo.</p>
+        <div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">Expo Router</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/InvoFly" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#ec4899">
+        <div class="pcard-top"><span class="cat">Utilities</span></div>
+        <h3>Expensor</h3>
+        <p>Expense tracking app to manage and visualize personal spending.</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">LocalStorage</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/expensor" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#94a3b8">
+        <div class="pcard-top"><span class="cat">Utilities</span></div>
+        <h3>Feeding Counter</h3>
+        <p>Simple daily-use tracker for logging and timing feeding sessions.</p>
+        <div class="tags">
+          <span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">LocalStorage</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/feeding-counter" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="glass pcard reveal" style="--accent:#d946ef">
+        <div class="pcard-top"><span class="cat">Experimental</span></div>
+        <h3>GIF League</h3>
+        <p>GIF discovery and collection app built with TypeScript.</p>
+        <div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Vite</span>
+        </div>
+        <a class="gh-link" href="https://github.com/cheriyansomaman/gif-league" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
     </div>
   </section>
 
@@ -685,6 +960,26 @@
 </footer>
 
 <script>
+  // Professional / Personal mode toggle (professional is the default)
+  const btnProfessional = document.getElementById('btn-professional');
+  const btnPersonal = document.getElementById('btn-personal');
+
+  function setMode(mode) {
+    document.body.dataset.mode = mode;
+    const isPro = mode === 'professional';
+    btnProfessional.classList.toggle('active', isPro);
+    btnPersonal.classList.toggle('active', !isPro);
+    btnProfessional.setAttribute('aria-selected', isPro);
+    btnPersonal.setAttribute('aria-selected', !isPro);
+    // Jump back to the top so the newly shown mode starts from its beginning
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelectorAll('nav a').forEach((a) =>
+      a.classList.toggle('active', a.getAttribute('href') === '#home'));
+  }
+
+  btnProfessional.addEventListener('click', () => setMode('professional'));
+  btnPersonal.addEventListener('click', () => setMode('personal'));
+
   // Scroll-reveal animation
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
